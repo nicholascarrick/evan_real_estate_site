@@ -1,0 +1,875 @@
+<!--
+  Evan Wolbert McGovern. Media lives in ./assets: photography from Wikimedia Commons (CC BY-SA, credited in
+  the footer), video from Mixkit and Wikimedia Commons. Stock imagery of the neighborhood, not of any listed property.
+-->
+<title>Evan Wolbert McGovern | Upper East Side real estate</title>
+<meta name="description" content="Evan Wolbert McGovern, Licensed Real Estate Salesperson. Upper East Side co-ops, condos and townhouses, 59th to 96th, Fifth Avenue to the river.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: light, airy, photo-led chapters. Instrument Serif at large sizes for the voice, Jost for
+   everything read, tracked small caps labels for structure. The photography carries the color;
+   the page stays ivory. The one dark moment is the scrim over the hero video. */
+:root{
+  --bg:#FBFAF7;            /* warm ivory canvas */
+  --bg-2:#F2F0EA;          /* soft stone section */
+  --card:#FFFFFF;          /* card surface */
+  --fg:#1A1A1C;            /* ink text */
+  --fg-2:#65635E;          /* secondary text */
+  --line:rgba(26,26,28,.12);
+  --accent:#9A7838;        /* muted brass, text-safe */
+  --accent-soft:#E8DCC3;   /* brass tint */
+  --shadow:0 14px 48px rgba(26,26,28,.07);
+  --m-park:#D9E3D2; --m-river:#D5E0EA; --m-line:#1A1A1C;
+  --focus:#9A7838;
+  --display:"Instrument Serif","Times New Roman",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --gutter:clamp(16px,5vw,80px);
+  --nav-h:76px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#131315; --bg-2:#1A1A1E; --card:#202024; --fg:#F2EFE9; --fg-2:#A3A099; --line:rgba(242,239,233,.14);
+    --accent:#CFAA62; --accent-soft:#3A3122; --shadow:none; --m-park:#1E2A20; --m-river:#172330; --m-line:#F2EFE9; --focus:#CFAA62;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131315; --bg-2:#1A1A1E; --card:#202024; --fg:#F2EFE9; --fg-2:#A3A099; --line:rgba(242,239,233,.14);
+  --accent:#CFAA62; --accent-soft:#3A3122; --shadow:none; --m-park:#1E2A20; --m-river:#172330; --m-line:#F2EFE9; --focus:#CFAA62;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(2.5rem,5.6vw,5.4rem);line-height:1}
+h3{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15}
+p{margin:0}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.wrap{width:100%;max-width:1400px;margin-inline:auto;padding-inline:var(--gutter)}
+.sec{padding-block:clamp(88px,12vw,176px)}
+.label{font:500 .72rem/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.55;max-width:34rem;font-weight:300;color:var(--fg)}
+.muted{color:var(--fg-2)}
+.placeholder{border:1px dashed currentColor;padding:0 .3em;border-radius:3px;opacity:.7}
+.em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--accent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.6rem;border-radius:2px;font:500 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-ink{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--fg)}
+.btn-white{background:#FFFFFF;color:#1A1A1C;border-color:#FFFFFF}
+.btn-outline-white{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.6)}
+.btn-outline-white:hover{border-color:#FFFFFF}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* nav */
+.nav{position:fixed;inset-inline:0;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--fg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background-color .35s,color .35s,border-color .35s}
+.nav.clear{background:transparent;color:#FFFFFF;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-in{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit}
+.mark{font-family:var(--display);font-size:1.55rem;line-height:1;letter-spacing:.06em;display:inline-flex;align-items:center;gap:.6rem}
+.mark::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.wordmark{font:500 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:.4rem}
+.nav .btn{padding:.8rem 1.2rem}
+.nav .btn-ghost{border-color:transparent;color:inherit}
+.nav .btn-ghost:hover{border-color:currentColor}
+.nav .btn-ink{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.nav.clear .btn-ink{background:#FFFFFF;color:#1A1A1C;border-color:#FFFFFF}
+@media (max-width:760px){.brand .wordmark{display:none}.nav .btn-ghost{display:none}}
+
+/* hero: full-bleed video with the name over it (the one dark moment) */
+.hero{position:relative;min-height:min(94svh,980px);display:grid;align-items:end;color:#FFFFFF;overflow:clip;background:#2A2622;isolation:isolate}
+.hero-media{position:absolute;inset:-12% 0;z-index:0}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,18,16,.34) 0%,rgba(20,18,16,.08) 38%,rgba(20,18,16,.58) 100%)}
+.hero-copy{position:relative;z-index:2;width:100%;max-width:1400px;margin-inline:auto;padding:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 48px) var(--gutter) clamp(48px,7vw,96px)}
+.hero .label{color:rgba(255,255,255,.82);margin-bottom:1.4rem}
+.hero h1{font-size:clamp(3.4rem,11vw,10.8rem);line-height:.92;letter-spacing:-.015em;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+.hero h1 .line{display:block}
+.hero-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem 3rem;margin-top:clamp(1.6rem,3.5vw,3rem)}
+.hero .tag{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.15;max-width:22ch}
+
+/* media frames */
+.frame{position:relative;overflow:hidden;border-radius:4px;background:var(--bg-2);max-width:100%}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover}
+.frame.r45{aspect-ratio:4/5}
+.frame.r43{aspect-ratio:4/3}
+.frame.r32{aspect-ratio:3/2}
+.frame.r169{aspect-ratio:16/9}
+.frame.wide{aspect-ratio:21/9}
+.reveal{clip-path:inset(0 0 0 0)}
+.credit{position:absolute;right:.7rem;bottom:.6rem;z-index:2;font:400 .62rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.band{position:relative;overflow:hidden;max-width:100%;aspect-ratio:21/9;max-height:70vh}
+.band img{position:absolute;inset:-14% 0;width:100%;height:128%;object-fit:cover}
+@media (max-width:700px){.band{aspect-ratio:4/3}}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,7vw,8rem);align-items:center}
+.story .assemble{font-family:var(--display);font-size:clamp(1.6rem,2.9vw,2.7rem);line-height:1.22}
+.assemble .w{display:inline-block;will-change:opacity,transform}
+.story-art{display:grid;grid-template-columns:3fr 2fr;gap:1rem;align-items:end}
+.story-art .frame.r45{grid-row:span 2}
+.headshot{aspect-ratio:4/5;max-width:100%;border:1px dashed var(--line);border-radius:4px;background:var(--bg-2);display:grid;place-items:center;text-align:center;padding:1.2rem;color:var(--fg-2);font-size:.82rem;line-height:1.45}
+.headshot b{display:block;font-weight:500;color:var(--fg);font-size:.9rem;margin-bottom:.3rem}
+.story-facts{display:grid;gap:.3rem;font-size:.92rem;color:var(--fg-2)}
+@media (max-width:860px){.story{grid-template-columns:1fr}}
+@media (max-width:460px){.story-art{grid-template-columns:1fr}.story-art .frame.r45{grid-row:auto}}
+
+/* UPTOWN: video plays through the letters */
+.carry{background:var(--bg);overflow:clip}
+.carry-pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:1.4rem;padding-block:clamp(40px,6vw,80px)}
+.carry-frame{position:relative;width:100%;aspect-ratio:1400/520;max-width:100%}
+.carry-clip{position:absolute;inset:0;clip-path:url(#uptownClip);background:var(--bg-2);overflow:hidden}
+.carry-clip video{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.carry-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.carry-outline text{font-family:var(--display);font-size:470px;fill:none;stroke:var(--fg);stroke-opacity:.18;stroke-width:1}
+.carry-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;font-size:.92rem;color:var(--fg-2)}
+.carry-caption .em{font-size:1.25rem}
+
+/* index */
+.index-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:end}
+.facts{list-style:none;margin:clamp(3rem,7vw,6rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem clamp(1.5rem,3vw,3rem)}
+.facts li{min-width:0}
+.facts .num{display:block;font-family:var(--display);font-size:clamp(3.8rem,7.5vw,7.2rem);line-height:.9;letter-spacing:-.02em;margin-bottom:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts .num .placeholder{font-size:.5em;vertical-align:.25em;font-family:var(--sans);letter-spacing:0}
+.facts .num.brass{color:var(--accent)}
+.facts small{display:block;font-size:.92rem;color:var(--fg-2);line-height:1.5;max-width:17rem}
+@media (max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.facts{grid-template-columns:1fr}}
+.index-band{margin-top:clamp(3.5rem,7vw,6.5rem)}
+.index-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2.5rem,6vw,7rem);margin-top:clamp(3.5rem,7vw,6.5rem);align-items:start}
+.holds{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem}
+.holds li{min-width:0}
+.holds b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;margin-bottom:.2rem}
+.holds span{color:var(--fg-2);font-size:.95rem;line-height:1.5}
+@media (max-width:860px){.index-head,.index-body{grid-template-columns:1fr}}
+@media (max-width:560px){.holds{grid-template-columns:1fr}}
+.entry{background:var(--card);border-radius:4px;padding:1.7rem 1.8rem 1.8rem;position:relative;isolation:isolate;font-size:.95rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+.entry .label{display:block;margin-bottom:1rem}
+.entry h3{margin-bottom:.25rem}
+.entry .sub{color:var(--fg-2);margin-bottom:1.2rem}
+.entry dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;font-variant-numeric:tabular-nums}
+.entry dt{color:var(--fg-2)}
+.entry dd{margin:0}
+.entry .note{margin-top:1.3rem;font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.3;color:var(--accent)}
+
+/* cooperator */
+.coop{background:var(--bg-2)}
+.coop-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,6vw,7rem);align-items:center}
+.coop h2{font-size:clamp(2.8rem,6.8vw,6.6rem);max-width:11ch;margin-top:1.4rem}
+.coop-lede{font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55;max-width:36rem;margin-top:clamp(1.6rem,3vw,2.4rem);font-weight:300}
+.coop .btn-row{margin-top:2rem}
+.coop-note{font-size:.92rem;color:var(--fg-2);max-width:28rem;margin-top:1.2rem}
+@media (max-width:860px){.coop-grid{grid-template-columns:1fr}}
+
+/* map (behavior unchanged; colors only) */
+.map{background:var(--bg);overflow:clip}
+.map-pin{min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,5rem);align-items:center;padding-block:clamp(40px,5vw,72px)}
+.map-copy{display:grid;gap:1.3rem;align-content:center}
+.map-steps{display:grid;gap:1.1rem;list-style:none;margin:.6rem 0 0;padding:0}
+.map-steps li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:baseline;color:var(--fg-2);transition:color .3s}
+.map-steps li.on{color:var(--fg)}
+.map-steps .k{font-family:var(--display);font-size:1.5rem;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.map-steps li.on .k{color:var(--accent)}
+.map-art{display:grid;justify-items:center}
+.map-art svg{height:min(86svh,900px);max-height:86svh;width:auto;max-width:100%;display:block;overflow:visible}
+.m-park{fill:var(--m-park)}
+.m-park-path{fill:none;stroke:var(--m-line);stroke-width:1.2;stroke-opacity:.25}
+.m-river{fill:var(--m-river)}
+.m-river-line{fill:none;stroke:var(--m-line);stroke-width:1;stroke-opacity:.2}
+.m-street{fill:none;stroke:var(--m-line);stroke-width:1;stroke-opacity:.3}
+.m-street.major{stroke-width:1.8;stroke-opacity:.7}
+.m-ave{fill:none;stroke:var(--m-line);stroke-width:2.4;stroke-opacity:.85}
+.m-ave.park{stroke:var(--accent);stroke-width:6;stroke-opacity:1}
+.m-label{font-family:var(--sans);font-size:15px;font-weight:400;fill:var(--fg-2)}
+.m-label.ave{font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;fill:var(--fg)}
+.m-label.serif{font-family:var(--display);font-style:italic;font-size:20px;fill:var(--fg)}
+.m-dot{fill:var(--accent)}
+.m-dot-ring{fill:none;stroke:var(--accent);stroke-width:1.5}
+.m-pin{fill:var(--fg)}
+.m-pin-ring{fill:none;stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 4}
+@media (max-width:860px){.map-pin{grid-template-columns:1fr;align-content:center;gap:1.2rem}.map-art svg{height:min(58svh,560px);max-height:58svh}.map-steps{display:none}}
+
+/* specialty */
+.types{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(1.2rem,2.5vw,2rem);margin-top:clamp(3rem,6vw,5.5rem)}
+.type{display:grid;gap:1.1rem;align-content:start;min-width:0}
+.type .frame{aspect-ratio:4/5}
+.type:first-child .frame{aspect-ratio:1/1}
+.type p{color:var(--fg-2);font-size:.98rem}
+.type .where{font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--accent)}
+@media (max-width:860px){.types{grid-template-columns:1fr}.type:first-child .frame,.type .frame{aspect-ratio:3/2}}
+
+/* listings */
+.listings{background:var(--bg-2)}
+.list-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem}
+.sample-note{font-size:.92rem;color:var(--fg-2);max-width:34rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2rem);margin-top:clamp(2.5rem,5vw,4rem)}
+.card{background:var(--card);border-radius:4px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;position:relative;isolation:isolate;min-width:0;box-shadow:var(--shadow)}
+.card .frame{border-radius:0;aspect-ratio:4/3}
+.card .tag-sample{position:absolute;top:.9rem;left:.9rem;z-index:2;font:500 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:#FFFFFF;color:#1A1A1C;padding:.45rem .65rem;border-radius:2px}
+.card-body{padding:1.3rem 1.4rem 1.5rem;display:grid;gap:.45rem}
+.card .price{font-family:var(--display);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.card h3{font-size:1.25rem}
+.card .where{color:var(--fg-2);font-size:.95rem}
+.card .specs{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.86rem;color:var(--fg-2);font-variant-numeric:tabular-nums;padding-top:.7rem;margin-top:.3rem;border-top:1px solid var(--line)}
+@media (max-width:980px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+
+/* new UES */
+.motion-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,7rem);align-items:center}
+.motion .assemble{font-family:var(--display);font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:1.25;margin-top:clamp(1.6rem,3vw,2.4rem)}
+.motion .assemble + .assemble{margin-top:1.1em}
+.motion .aside{display:grid;gap:1rem;font-size:.98rem;margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.motion .aside p{color:var(--fg-2)}
+.motion .aside strong{font-weight:500;color:var(--fg)}
+.motion .frame{aspect-ratio:4/5}
+@media (max-width:860px){.motion-grid{grid-template-columns:1fr}.motion .frame{aspect-ratio:3/2}}
+
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,3.5rem) clamp(2rem,5vw,6rem);margin-top:clamp(3rem,6vw,5.5rem)}
+.client{display:grid;gap:.6rem;min-width:0}
+.client h3{font-size:clamp(1.5rem,2.3vw,2rem)}
+.client p{color:var(--fg-2)}
+@media (max-width:700px){.clients{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--bg-2)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,6rem);align-items:start}
+.contact-left{display:grid;gap:1.6rem}
+.book{background:var(--card);border-top:3px solid var(--accent);padding:1.7rem 1.8rem 1.8rem;border-radius:4px;display:grid;gap:1rem;box-shadow:var(--shadow)}
+.book p{color:var(--fg-2);font-size:.98rem}
+.book .perk{color:var(--fg);padding-top:.9rem;border-top:1px solid var(--line)}
+.book .perk a{color:var(--accent);text-decoration:none;font-weight:500}
+.book .perk a:hover{text-decoration:underline}
+.book .btn-ink{justify-self:start;margin-top:.3rem}
+.book .slots{display:flex;flex-wrap:wrap;gap:.5rem}
+.book .slot{border:1px solid var(--line);border-radius:2px;padding:.55rem .85rem;font:400 .86rem var(--sans);background:transparent;color:var(--fg);cursor:pointer}
+.book .slot[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.reach{display:grid;gap:.5rem;font-size:.98rem}
+.reach .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.reach code{font-family:var(--sans);font-size:1rem;color:var(--fg)}
+.copy{font:500 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:2px;padding:.35rem .65rem;cursor:pointer}
+form{display:grid;gap:1.1rem;background:var(--card);padding:clamp(1.4rem,2.5vw,2.2rem);border-radius:4px;box-shadow:var(--shadow)}
+.field{display:grid;gap:.4rem}
+.field label,.field .lbl{font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2)}
+.field input,.field textarea{font:400 1rem var(--sans);padding:.85rem 1rem;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--fg-2);opacity:.75}
+.field input:focus,.field textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:540px){.two{grid-template-columns:1fr}}
+.intent{display:flex;flex-wrap:wrap;gap:.5rem}
+.intent label{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;padding:.55rem .95rem;font-size:.92rem;cursor:pointer;position:relative}
+.intent label:has(input:checked){background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.intent input{appearance:none;position:absolute;width:0;height:0;margin:0;padding:0;border:0;opacity:0}
+.intent input:focus-visible + span{outline:2px solid var(--focus);outline-offset:6px;border-radius:2px}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;justify-content:space-between}
+.form-foot small{color:var(--fg-2);max-width:24rem;line-height:1.45}
+.received{display:grid;gap:.6rem;padding:1.6rem;border-radius:4px;background:var(--card);border:1px solid var(--accent)}
+.received h3{color:var(--accent)}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:start}
+.foot .mark{font-size:1.9rem}
+.foot-lines{display:grid;gap:.35rem;font-size:.95rem;color:var(--fg-2)}
+.foot-lines .wordmark{color:var(--fg);margin-bottom:.3rem}
+.foot-links{display:grid;gap:.5rem;font-size:.95rem;justify-items:start}
+.foot-links a{text-decoration:none;color:var(--fg)}
+.foot-links a:hover{color:var(--accent)}
+.eho{display:flex;align-items:center;gap:.6rem;margin-top:1rem;font-size:.9rem;color:var(--fg-2)}
+.eho svg{width:26px;height:26px;flex:none}
+.legal{margin-top:2.5rem;font-size:.82rem;color:var(--fg-2);max-width:60rem;line-height:1.55}
+.credits{margin-top:1.2rem;font-size:.78rem;color:var(--fg-2);max-width:60rem;line-height:1.6}
+.credits a{color:inherit}
+@media (max-width:760px){.foot{grid-template-columns:auto 1fr}.foot-links{grid-column:1/-1}}
+
+/* hero entrance: a CSS keyframe so the resting state is always the visible one */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .line{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .line:nth-child(2){animation-delay:.1s}
+.hero .line:nth-child(3){animation-delay:.2s}
+.hero .line.hero-row{animation-delay:.35s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.map-steps li,.nav{transition:none}
+  .hero .line{animation:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="uptownClip" clipPathUnits="objectBoundingBox">
+      <text transform="scale(0.000714286 0.00192308)" x="700" y="438" text-anchor="middle" font-family="Instrument Serif, Times New Roman, serif" font-size="470" textLength="1360" lengthAdjust="spacingAndGlyphs">UPTOWN</text>
+    </clipPath>
+  </defs>
+</svg>
+
+<header class="nav clear" id="nav" role="banner">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Evan Wolbert McGovern, home">
+      <span class="mark" aria-hidden="true">EWM</span>
+      <span class="wordmark">Evan Wolbert McGovern</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="btn btn-ghost" href="#valuation">Home valuation</a>
+      <a class="btn btn-ink" href="#book">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero-media" id="heroMedia" aria-hidden="true">
+    <video class="bg-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/park-aerial-poster.webp">
+      <source src="assets/park-aerial.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="hero-copy">
+    <p class="label line">Licensed Real Estate Salesperson. Upper East Side co-ops, condos and townhouses</p>
+    <h1 id="hero-name" class="line"><span class="line">Evan</span><span class="line">Wolbert</span><span class="line">McGovern</span></h1>
+    <div class="hero-row line">
+      <p class="tag">The Upper East Side, by heart.</p>
+      <div class="btn-row">
+        <a class="btn btn-white" href="#book">Book a call</a>
+        <a class="btn btn-outline-white" href="#valuation">Home valuation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NATIVE SON -->
+<section class="sec" id="story" aria-labelledby="story-h">
+  <div class="wrap story">
+    <div>
+      <p class="label" style="margin-bottom:1.2rem">Native son</p>
+      <h2 id="story-h" style="margin-bottom:clamp(1.6rem,3.5vw,2.8rem)">Born uptown.<br>Never left.</h2>
+      <p class="assemble">Born on East 68th Street, at New York Hospital (now Weill Cornell). Raised on these blocks: Fifth for the park, Madison for the windows, Park for the awnings, Lexington for everything else. Marymount Manhattan on 71st. Family, friends and dentist, all within twenty blocks. When you buy or sell here, you want the person beside you to know which boards are thorough and which are theater, and which line gets the afternoon light. I have been paying attention to these buildings since before I could spell co-op.</p>
+      <div class="btn-row" style="margin-top:2.4rem">
+        <a class="btn btn-ink" href="#index">What I know, building by building</a>
+      </div>
+    </div>
+    <div class="story-art">
+      <div class="frame r45 reveal">
+        <img src="assets/met-fifth-avenue.webp" alt="The Metropolitan Museum of Art on Fifth Avenue under a bright sky" loading="lazy">
+        <span class="credit">Fifth Avenue</span>
+      </div>
+      <div class="story-facts">
+        <span>Marymount Manhattan College, East 71st, class of 2015</span>
+        <span>Zip code 10021, since birth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPTOWN: the avenue plays through the word -->
+<section class="carry" aria-label="Uptown">
+  <div class="wrap carry-pin">
+    <div class="carry-frame">
+      <div class="carry-clip">
+        <video class="bg-video" id="carryVideo" autoplay muted loop playsinline preload="metadata" poster="assets/golden-hour-park-poster.webp" aria-hidden="true">
+          <source src="assets/golden-hour-park.mp4" type="video/mp4">
+        </video>
+      </div>
+      <svg class="carry-outline" viewBox="0 0 1400 520" aria-hidden="true"><text x="700" y="438" text-anchor="middle" textLength="1360" lengthAdjust="spacingAndGlyphs">UPTOWN</text></svg>
+    </div>
+    <div class="carry-caption">
+      <span class="em">Fifty-ninth to Ninety-sixth, Fifth to the river.</span>
+      <span>Scroll, and golden hour moves through the word. Scroll back, and it returns.</span>
+    </div>
+  </div>
+</section>
+
+<!-- THE UPTOWN INDEX -->
+<section class="sec" id="index" aria-labelledby="index-h">
+  <div class="wrap">
+    <div class="index-head">
+      <div>
+        <p class="label" style="margin-bottom:1.2rem">Building-by-building intelligence</p>
+        <h2 id="index-h">The Uptown Index</h2>
+      </div>
+      <p class="lede">What I bring is the neighborhood and the data. For years I have kept a working index of every building of consequence between 59th and 96th: boards, policies, lines, light, quirks. Behind it sits Cooperator, the Manhattan building database I co-own. Call it native fluency, backed by the record.</p>
+    </div>
+    <ul class="facts">
+      <li><span class="num">37</span><small>Streets, 59th to 96th, walked daily.</small></li>
+      <li><span class="num">9</span><small>Avenues, Fifth to East End, and every pre-war co-op on them known by heart.</small></li>
+      <li><span class="num brass">E 68</span><small>Born at New York Hospital on East 68th and York, now Weill Cornell. Uptown from day one.</small></li>
+      <li><span class="num">2015</span><small>Class of 2015, Marymount Manhattan College, East 71st between Second and Third.</small></li>
+    </ul>
+  </div>
+  <div class="band index-band" aria-hidden="true">
+    <img src="assets/park-avenue-72nd.webp" alt="" loading="lazy">
+    <span class="credit">Park Avenue at 72nd</span>
+  </div>
+  <div class="wrap">
+    <div class="index-body">
+      <div>
+        <h3>What the index holds, for every building</h3>
+        <ul class="holds">
+          <li><b>Board temperament</b><span>Thorough, fast, slow or theatrical. How they interview and what they have turned down.</span></li>
+          <li><b>Financing and liquidity</b><span>The number the listing says, the number the board approves, and what they expect left after closing.</span></li>
+          <li><b>Flip tax</b><span>Who pays, how it is calculated, and whether it moves your offer.</span></li>
+          <li><b>Sublet and pied-a-terre</b><span>Policy on paper and policy in practice. Rarely the same.</span></li>
+          <li><b>Lines and light</b><span>Which line gets the park, which gets the afternoon, which hears Tuesday's garbage trucks.</span></li>
+          <li><b>Staff, assessments, quirks</b><span>Doorman hours, Local Law 11 cycles, the elevator project, the neighbor everyone mentions.</span></li>
+        </ul>
+      </div>
+      <div class="entry" aria-label="Sample index entry">
+        <span class="label">Sample entry, fictional</span>
+        <h3>Park Avenue, East 70s</h3>
+        <p class="sub">Pre-war cooperative, 1927, 14 floors, two apartments per floor</p>
+        <dl>
+          <dt>Financing</dt><dd>50 percent, strictly observed</dd>
+          <dt>Liquidity</dt><dd>Two years of carrying costs after closing</dd>
+          <dt>Flip tax</dt><dd>2 percent, paid by seller</dd>
+          <dt>Pied-a-terre</dt><dd>Case by case; one approved in three years</dd>
+          <dt>Sublets</dt><dd>Not permitted</dd>
+          <dt>Board</dt><dd>Monthly, interviews in the library, answers within the week</dd>
+        </dl>
+        <p class="note">The C line gets the afternoon and a sliver of the park. Buy the C line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COOPERATOR -->
+<section class="sec coop" id="cooperator" aria-labelledby="coop-h">
+  <div class="wrap coop-grid">
+    <div>
+      <p class="label">Co-owner of Cooperator</p>
+      <h2 id="coop-h">Clients get unlimited Cooperator access, <span class="em">on me.</span></h2>
+      <p class="coop-lede">Cooperator is one of the only full-scale databases of Manhattan buildings. Cooperator's Index is the fair-housing accountability platform for New York's co-ops: the boards, the policies, the record. Know the building before you knock. Work with me and the whole database is yours, free and unlimited, for as long as we work together.</p>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="https://cooperator.nyc" target="_blank" rel="noopener">Explore Cooperator</a>
+        <a class="btn btn-ghost" href="#book">Book a call</a>
+      </div>
+      <p class="coop-note">The Uptown Index is what I carry in my head. Cooperator is the same discipline, built out across Manhattan.</p>
+    </div>
+    <div class="frame r45 reveal">
+      <img src="assets/park-avenue-prewar.webp" alt="A pre-war apartment house on Park Avenue in spring" loading="lazy">
+      <span class="credit">Park Avenue</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map" id="map" aria-labelledby="map-h">
+  <div class="wrap map-pin">
+    <div class="map-copy">
+      <p class="label">The territory</p>
+      <h2 id="map-h">Drawn to scale</h2>
+      <p class="muted" style="max-width:34rem">Fifty-ninth to Ninety-sixth, Fifth Avenue to the East River. Thirty-seven streets, nine avenues, and the park I grew up beside. As you scroll, the grid draws itself north from the Plaza.</p>
+      <ol class="map-steps" id="mapSteps">
+        <li><span class="k">59th to 72nd</span><span>Townhouses between Fifth and Madison, the great pre-war co-ops along the avenues.</span></li>
+        <li><span class="k">72nd to 86th</span><span>Lenox Hill, the museum blocks, and the best of the Park Avenue lines.</span></li>
+        <li><span class="k">86th to 96th</span><span>Carnegie Hill, Yorkville waking up, and the value downtown has not noticed yet.</span></li>
+      </ol>
+    </div>
+    <div class="map-art">
+      <svg id="mapSvg" viewBox="0 0 640 1080" role="img" aria-label="Stylized street map of the Upper East Side from 59th to 96th Street, Fifth Avenue to the East River, with markers for Marymount Manhattan College and sample listings."></svg>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTY -->
+<section class="sec" id="specialty" aria-labelledby="spec-h">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:1.2rem">What I sell</p>
+    <h2 id="spec-h">Co-ops first. Then everything else uptown.</h2>
+    <p class="lede" style="margin-top:1.4rem">Co-operatives are most of the Upper East Side's housing and nearly all of its difficulty. This is where I am most useful. Condos and townhouses are the rest of the work, and I love them for different reasons.</p>
+    <div class="types">
+      <div class="type">
+        <div class="frame reveal"><img src="assets/fifth-avenue-awning.webp" alt="A green canopy and planters at a Fifth Avenue co-op entrance" loading="lazy"><span class="credit">Fifth Avenue</span></div>
+        <h3>Co-operatives</h3>
+        <p>Fifth, Park and the side streets. You buy shares, a board decides. I know the boards, and I prepare the package like it is the deal itself, because it is.</p>
+        <span class="where">Fifth, Park and the streets between</span>
+      </div>
+      <div class="type">
+        <div class="frame reveal"><img src="assets/madison-avenue.webp" alt="A Madison Avenue corner with shop windows and street trees" loading="lazy"><span class="credit">Madison Avenue</span></div>
+        <h3>Condominiums</h3>
+        <p>New development and glass east of Lexington, a few converted pre-wars. Fewer rules, faster closings, right for international and pied-a-terre buyers.</p>
+        <span class="where">Third to York, and the new towers</span>
+      </div>
+      <div class="type">
+        <div class="frame reveal"><img src="assets/east-96th-townhouse.webp" alt="A limestone townhouse on East 96th Street" loading="lazy"><span class="credit">East 96th Street</span></div>
+        <h3>Townhouses</h3>
+        <p>Single and multi-family houses from the 60s to Carnegie Hill. Width, light, and whether the garden faces south come first.</p>
+        <span class="where">The 60s, 70s and Carnegie Hill</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- THE NEW UES -->
+<section class="sec motion" id="motion" aria-labelledby="motion-h">
+  <div class="wrap motion-grid">
+    <div>
+      <p class="label" style="margin-bottom:1.2rem">The neighborhood in motion</p>
+      <h2 id="motion-h">Everyone is moving uptown.</h2>
+      <p class="assemble">The Upper East Side is getting hotter, and the people who swore they would never leave Tribeca have noticed. The restaurants that would have opened on Elizabeth Street five years ago are opening on Lexington. Galleries are taking leases above 72nd. The buyers at the open houses are younger every season, and the migration from downtown has already started. This neighborhood is on the brink of becoming the hottest in New York, and it will still have the best co-ops in the city when it gets there.</p>
+      <p class="assemble">I am a gay, progressive native of these blocks, and I want the Upper East Side known as a place where anyone can buy, sell and stay. If someone has told you uptown is not for you, let me walk you through it.</p>
+      <div class="aside">
+        <p><strong>For the family who has been here forty years.</strong> The same boards, the same manners, and someone who grew up next door.</p>
+        <p><strong>For the newcomer.</strong> LGBTQ+ buyers, international buyers, first-time buyers, art-first buyers. The welcome is the same, and so is the preparation.</p>
+        <p><strong>For the neighborhood.</strong> More kinds of people wanting to live on these blocks is the best thing that could happen to them. That is why I co-own Cooperator, a fair-housing accountability platform for New York's co-ops: boards answer for their decisions, and buyers know the building before they knock.</p>
+        <a class="btn btn-ink" href="#book" style="justify-self:start;margin-top:.4rem">Walk the neighborhood with me</a>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/fifth-avenue-east-poster.webp" aria-label="Looking east across Central Park at the wall of Fifth Avenue apartment houses, lit by the setting sun">
+        <source src="assets/fifth-avenue-east.mp4" type="video/mp4">
+      </video>
+      <span class="credit">Fifth Avenue, across the park</span>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="sec" id="clients" aria-labelledby="clients-h" style="padding-top:0">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:1.2rem">Who I work with</p>
+    <h2 id="clients-h">Two kinds of clients, and everyone in between</h2>
+    <p class="lede" style="margin-top:1.4rem">The townhouse buyer on East 62nd and the eighteen-year-old heading to a gallery opening get the same thing from me: preparation, discretion, and a straight answer.</p>
+    <div class="clients">
+      <div class="client">
+        <h3>The buyer who has done this before</h3>
+        <p>Seventy, looking between Fifth and Madison, in no mood to be sold anything. Wants the board history and the engineer's report before lunch, handled quietly and once.</p>
+      </div>
+      <div class="client">
+        <h3>The buyer whose parents are buying</h3>
+        <p>Eighteen, in sneakers, more interested in which wall gets the painting than in the second bath, due in SoHo at eight. The client is the one on the tour, and I treat them that way.</p>
+      </div>
+      <div class="client">
+        <h3>The family selling the apartment they raised the kids in</h3>
+        <p>Decades of memory and one chance to price it right. Staged with restraint, marketed to people who will get through the board, shown with respect.</p>
+      </div>
+      <div class="client">
+        <h3>The couple coming up from downtown</h3>
+        <p>Thought the Upper East Side was not for them until they saw it with someone who lives here. Now the question is which building, not which neighborhood.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="margin-top:clamp(4rem,8vw,7rem)" aria-hidden="true">
+    <img src="assets/yellow-cabs.webp" alt="" loading="lazy">
+    <span class="credit">New York</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="valuation" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="contact-left">
+      <p class="label">Start here</p>
+      <h2 id="contact-h">Start with a conversation</h2>
+      <p class="lede">Tell me what you own, what you want, or what you are curious about. I reply within a business day with an honest read on value, the right buildings, or the next step.</p>
+      <div class="book" id="book">
+        <h3>Book a call</h3>
+        <p>Twenty minutes, by phone or in person, anywhere between 59th and 96th. Email or call and we will find a time that suits you.</p>
+        <p class="perk">Every client gets unlimited access to <a href="https://cooperator.nyc" target="_blank" rel="noopener">Cooperator</a>, the Manhattan building database I co-own, at no cost.</p>
+        <a class="btn btn-ink" href="mailto:evanmcgovern@mcgovernrealty.nyc?subject=A%20call">Email me to set a time</a>
+      </div>
+      <div class="reach">
+        <div class="row"><span class="muted">Email</span><code id="emailText"><a href="mailto:evanmcgovern@mcgovernrealty.nyc">evanmcgovern@mcgovernrealty.nyc</a></code><button class="copy" type="button" data-copy="evanmcgovern@mcgovernrealty.nyc">Copy</button></div>
+        <div class="row"><span class="muted">Phone</span><code><a href="tel:+19175650527">+1 (917) 565-0527</a></code></div>
+        <div class="row"><span class="muted">Office</span><span>Upper East Side, Manhattan</span></div>
+      </div>
+    </div>
+    <form id="leadForm" novalidate aria-labelledby="form-h">
+      <h3 id="form-h">Get a home valuation, or just say hello</h3>
+      <div class="two">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="address">Building or address, if you own</label><input id="address" name="address" type="text" placeholder="For example: East 72nd and Park, line C"></div>
+      <div class="field">
+        <span class="lbl">I would like to</span>
+        <div class="intent">
+          <label><input type="radio" name="intent" value="value" id="i-value" checked><span>Get a valuation</span></label>
+          <label><input type="radio" name="intent" value="buy" id="i-buy"><span>Buy</span></label>
+          <label><input type="radio" name="intent" value="sell" id="i-sell"><span>Sell</span></label>
+          <label><input type="radio" name="intent" value="talk" id="i-talk"><span>Just talk</span></label>
+        </div>
+      </div>
+      <div class="field"><label for="message">Anything else</label><textarea id="message" name="message" placeholder="Timing, budget, the building you have your eye on, the board you are nervous about."></textarea></div>
+      <div class="form-foot">
+        <button class="btn btn-ink" type="submit">Send</button>
+        <small>Nothing you write here is shared with anyone else. Send opens your own email with this note ready to go.</small>
+      </div>
+      <p id="formErr" class="muted" role="alert" style="font-size:.92rem" hidden></p>
+    </form>
+    <div class="received" id="received" hidden role="status">
+      <h3>Almost there</h3>
+      <p>Your email should now be open with the note ready to send. If it did not open, write to <a href="mailto:evanmcgovern@mcgovernrealty.nyc">evanmcgovern@mcgovernrealty.nyc</a>. I reply within a business day, and if it is urgent the phone number above gets to me directly.</p>
+      <p class="muted" id="receivedDetail" style="font-size:.92rem"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span class="mark" aria-hidden="true">EWM</span>
+      <div class="foot-lines">
+        <span class="wordmark">Evan Wolbert McGovern</span>
+        <span>Licensed Real Estate Salesperson, New York</span>
+        <span>Upper East Side co-operatives, condominiums and townhouses</span>
+        <span class="eho">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 3 15h4v12h18V15h4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19h12M10 23h12" stroke="currentColor" stroke-width="1.6"/></svg>
+          Equal Housing Opportunity
+        </span>
+      </div>
+      <div class="foot-links">
+        <a href="#valuation">Home valuation</a>
+        <a href="#book">Book a call</a>
+        <a href="#index">The Uptown Index</a>
+        <a href="https://cooperator.nyc" target="_blank" rel="noopener">Cooperator</a>
+      </div>
+    </div>
+    <p class="legal">New York State Licensed Real Estate Salesperson, License #10401279131. Equal Housing Opportunity: all real estate advertised is subject to the Federal Fair Housing Act and New York State and City Human Rights Laws, which make it illegal to advertise any preference, limitation, or discrimination based on race, color, religion, sex, disability, familial status, national origin, sexual orientation, gender identity, age, marital status, lawful source of income, or any other protected class. <a href="https://dos.ny.gov/fair-housing" target="_blank" rel="noopener">New York State Fair Housing Notice</a>.</p>
+    <p class="credits">Photography: stock imagery of the neighborhood stands in for Evan's own and shows no listed property. Images via Wikimedia Commons: Metropolitan Museum of Art and Madison Avenue by Epicgenius (CC BY-SA 4.0); Conservatory Water by Clyde Charles Brown (CC BY-SA 4.0); East Side windows by Spencer Means (CC BY-SA 2.0); 1150 Fifth Avenue, Park Avenue at 72nd and 970 Park Avenue by Deans Charbal (CC BY-SA 4.0); Howell House and Livingston House by Beyond My Ken (CC BY-SA 4.0); yellow cabs by Matt Kieffer (CC BY-SA 2.0). Video: Central Park aerials via Mixkit, under the Mixkit Stock Video Free License; Fifth Avenue across the park from "Aerial views of Upper East Side, Lenox Hill and Central Park in winter" by the Dronalist via Wikimedia Commons (CC BY 3.0), trimmed and looped.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  const r2 = n => Math.round(n * 100) / 100;
+
+  /* ---------- the map ---------- */
+  const mapSvg = document.getElementById('mapSvg');
+  const streetEls = [], aveEls = [], labelEls = [], markEls = [];
+  (function(){
+    // 1 unit = 10 ft. Avenues measured east from Fifth. Streets 59..96, 264 ft apart.
+    const ox = 118, oy = 48, stepY = 26.4;
+    const aves = [
+      {n:'Fifth', x:0, from:59, to:96, major:true},
+      {n:'Madison', x:42, from:59, to:96},
+      {n:'Park', x:84, from:59, to:96, park:true},
+      {n:'Lexington', x:126, from:59, to:96},
+      {n:'Third', x:187, from:59, to:96},
+      {n:'Second', x:248, from:59, to:96},
+      {n:'First', x:309, from:59, to:96},
+      {n:'York', x:370, from:59, to:92},
+      {n:'East End', x:431, from:79, to:90}
+    ];
+    const riverX = 470;
+    const Y = n => oy + (96 - n) * stepY;
+    const X = u => ox + u;
+    let s = '';
+    // Central Park
+    s += `<rect class="m-park" x="0" y="${r2(Y(96) - 20)}" width="${r2(X(0) - 6)}" height="${r2(Y(59) - Y(96) + 40)}"/>`;
+    s += `<path class="m-park-path" d="M18 ${r2(Y(60))} C 60 ${r2(Y(66))}, 30 ${r2(Y(74))}, 70 ${r2(Y(80))} S 40 ${r2(Y(90))}, 90 ${r2(Y(95))}"/>`;
+    s += `<ellipse class="m-park-path" cx="60" cy="${r2(Y(85))}" rx="26" ry="40"/>`;
+    s += `<text class="m-label serif" transform="translate(44 ${r2(Y(70))}) rotate(-90)" text-anchor="middle">Central Park</text>`;
+    // East River
+    s += `<path class="m-river" d="M${r2(X(riverX) - 2)} ${r2(Y(96) - 20)} C ${r2(X(riverX) + 10)} ${r2(Y(85))}, ${r2(X(riverX) - 8)} ${r2(Y(70))}, ${r2(X(riverX) + 6)} ${r2(Y(59) + 20)} L 640 ${r2(Y(59) + 20)} L 640 ${r2(Y(96) - 20)} z"/>`;
+    for (let i = 0; i < 6; i++){
+      s += `<path class="m-river-line" d="M${r2(X(riverX) + 14 + i * 7)} ${r2(Y(96) - 20)} C ${r2(X(riverX) + 24 + i * 7)} ${r2(Y(85))}, ${r2(X(riverX) + 8 + i * 7)} ${r2(Y(70))}, ${r2(X(riverX) + 20 + i * 7)} ${r2(Y(59) + 20)}"/>`;
+    }
+    s += `<text class="m-label serif" transform="translate(${r2(X(riverX) + 36)} ${r2(Y(78))}) rotate(90)" text-anchor="middle">East River</text>`;
+    // streets
+    for (let n = 59; n <= 96; n++){
+      const major = (n === 59 || n === 72 || n === 79 || n === 86 || n === 96);
+      s += `<path class="m-street${major ? ' major' : ''}" data-street="${n}" d="M${r2(X(0))} ${r2(Y(n))} H${r2(X(riverX))}"/>`;
+      if (major || n === 65 || n === 90){
+        s += `<text class="m-label st" data-street="${n}" x="${r2(X(0) - 10)}" y="${r2(Y(n) + 5)}" text-anchor="end">E ${n}</text>`;
+      }
+    }
+    // avenues
+    aves.forEach(a => {
+      s += `<path class="m-ave${a.park ? ' park' : ''}" data-ave="${a.n}" d="M${r2(X(a.x))} ${r2(Y(a.from))} V${r2(Y(a.to))}"/>`;
+      const ly = Y(a.to) - 14;
+      s += `<text class="m-label ave" data-ave="${a.n}" transform="translate(${r2(X(a.x))} ${r2(ly)}) rotate(-60)" text-anchor="start">${a.n}</text>`;
+    });
+    // markers: Marymount (E 71st between Second and Third)
+    const mmX = X((187 + 248) / 2), mmY = Y(71);
+    s += `<g class="m-mark" data-k="1"><circle class="m-pin" cx="${r2(mmX)}" cy="${r2(mmY)}" r="5"/><text class="m-label serif" x="${r2(mmX + 12)}" y="${r2(mmY + 6)}">Marymount Manhattan</text></g>`;
+    // birthplace: New York Hospital (now Weill Cornell), East 68th at York Avenue; label sits to the left, clear of the river
+    const bX = X(370), bY = Y(68);
+    s += `<g class="m-mark" data-k="1"><circle class="m-pin-ring" cx="${r2(bX)}" cy="${r2(bY)}" r="11"/><circle class="m-pin" cx="${r2(bX)}" cy="${r2(bY)}" r="3"/><text class="m-label serif" x="${r2(bX - 18)}" y="${r2(bY - 12)}" text-anchor="end">Born here, E 68th &amp; York</text></g>`;
+    mapSvg.innerHTML = s;
+    mapSvg.querySelectorAll('.m-street').forEach(e => streetEls.push(e));
+    mapSvg.querySelectorAll('.m-ave').forEach(e => aveEls.push(e));
+    mapSvg.querySelectorAll('.m-label').forEach(e => labelEls.push(e));
+    mapSvg.querySelectorAll('.m-mark').forEach(e => markEls.push(e));
+  })();
+
+  /* ---------- word splitting for scroll assembly ---------- */
+  document.querySelectorAll('.assemble').forEach(p => {
+    const nodes = Array.from(p.childNodes);
+    p.textContent = '';
+    nodes.forEach(n => {
+      if (n.nodeType === 3){
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)){ p.appendChild(document.createTextNode(' ')); return; }
+          const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = part; p.appendChild(sp);
+        });
+      } else {
+        const sp = document.createElement('span'); sp.className = 'w'; sp.appendChild(n); p.appendChild(sp);
+      }
+    });
+  });
+
+  /* ---------- form, slots, copy ---------- */
+  const form = document.getElementById('leadForm');
+  const err = document.getElementById('formErr');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), email = form.email.value.trim();
+    if (!name || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      err.textContent = 'Add your name and a valid email so I know where to reply.';
+      err.hidden = false;
+      (name ? form.email : form.name).focus();
+      return;
+    }
+    err.hidden = true;
+    const intent = form.querySelector('input[name="intent"]:checked');
+    const label = intent ? intent.parentElement.querySelector('span').textContent : '';
+    document.getElementById('receivedDetail').textContent = `${name}, ${label.toLowerCase()}${form.address.value.trim() ? ', ' + form.address.value.trim() : ''}.`;
+    const note = [`Name: ${name}`, `Email: ${email}`, `I would like to: ${label}`, form.address.value.trim() && `Building or address: ${form.address.value.trim()}`, form.message.value.trim() && `\n${form.message.value.trim()}`].filter(Boolean).join('\n');
+    location.href = 'mailto:evanmcgovern@mcgovernrealty.nyc?subject=' + encodeURIComponent(`${label}, from ${name}`) + '&body=' + encodeURIComponent(note);
+    form.hidden = true;
+    const rc = document.getElementById('received');
+    rc.hidden = false;
+    rc.scrollIntoView({block:'center', behavior:'smooth'});
+  });
+  document.querySelectorAll('.book .slot').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.book .slot').forEach(o => o.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+    document.getElementById('bookBtn').textContent = 'Hold ' + b.textContent;
+  }));
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    const txt = b.dataset.copy;
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => { selectText(); });
+    } else selectText();
+    function selectText(){
+      const el = document.getElementById('emailText');
+      const range = document.createRange(); range.selectNodeContents(el);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    }
+  }));
+
+  /* ---------- nav: transparent over the hero, solid after ---------- */
+  const nav = document.getElementById('nav');
+  const heroEl = document.querySelector('.hero');
+  // the kicker and each line of the name fade out before they slide under the nav
+  const fadeEls = [heroEl.querySelector('.label'), ...heroEl.querySelectorAll('h1 .line'), heroEl.querySelector('.tag'), ...heroEl.querySelectorAll('.hero-row .btn')];
+  // the entrance keyframe holds opacity once it ends; release it so the scroll fade can take over
+  fadeEls.forEach(el => el.addEventListener('animationend', e => {
+    if (e.target !== el) return;
+    el.style.animation = 'none'; navState();
+  }));
+  // each element's resting distance below the nav; the fade window never starts above it,
+  // so nothing is dimmed before the visitor scrolls (short laptop screens rest close to the nav)
+  let fadeStart = [];
+  function measureRest(){
+    const navBottom = nav.getBoundingClientRect().bottom;
+    fadeStart = fadeEls.map(el => Math.max(24, Math.min(96, el.getBoundingClientRect().top + window.scrollY - navBottom)));
+  }
+  function navState(){
+    const past = window.scrollY > heroEl.offsetHeight - nav.offsetHeight - 8;
+    nav.classList.toggle('clear', !past);
+    const navBottom = nav.getBoundingClientRect().bottom;
+    fadeEls.forEach((el, i) => {
+      const gap = el.getBoundingClientRect().top - navBottom;
+      el.style.opacity = Math.max(0, Math.min(1, (gap - 8) / (fadeStart[i] - 8)));
+    });
+  }
+  measureRest();
+  navState();
+  window.addEventListener('scroll', navState, {passive:true});
+  window.addEventListener('resize', () => { measureRest(); navState(); });
+
+  /* ---------- motion ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll('video');
+  if (reduce){
+    // Static posters for people who asked for less motion
+    videos.forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; v.load(); });
+  } else {
+    videos.forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  }
+  const gs = window.gsap, ST = window.ScrollTrigger;
+  if (reduce || !gs || !ST) return;  // everything above is already in its resting, readable state
+  gs.registerPlugin(ST);
+
+  // 1. Hero: the video drifts and the copy settles as the page leaves
+  gs.timeline({scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}})
+    .to('#heroMedia', {y: 140, ease: 'none'}, 0)
+    .to('.hero-copy', {y: 60, opacity: .35, ease: 'none'}, 0);
+
+  // 2. Scroll-linked word assembly (reversible)
+  document.querySelectorAll('.assemble').forEach(p => {
+    const words = p.querySelectorAll('.w');
+    gs.fromTo(words, {opacity: .14, y: 8}, {
+      opacity: 1, y: 0, ease: 'none', stagger: {each: .02},
+      scrollTrigger: {trigger: p, start: 'top 85%', end: 'bottom 55%', scrub: .35}
+    });
+  });
+
+  // 3. Clip-path reveals: each framed photo opens from the bottom as it enters, and closes on the way back
+  document.querySelectorAll('.reveal').forEach(el => {
+    const media = el.querySelector('img, video');
+    gs.timeline({scrollTrigger: {trigger: el, start: 'top 92%', end: 'top 45%', scrub: .4}})
+      .fromTo(el, {clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)', ease: 'none'}, 0)
+      .fromTo(media, {scale: 1.18}, {scale: 1, ease: 'none'}, 0);
+  });
+
+  // 4. Full-width bands: parallax
+  document.querySelectorAll('.band img').forEach(img => {
+    gs.fromTo(img, {yPercent: -8}, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}});
+  });
+
+  // 5. UPTOWN: pinned; the avenue moves through the letters, and the frame breathes
+  gs.timeline({scrollTrigger: {trigger: '.carry', start: 'top top', end: '+=140%', pin: true, scrub: .5, anticipatePin: 1}})
+    .fromTo('#carryVideo', {scale: 1.35, xPercent: 6}, {scale: 1.05, xPercent: -6, ease: 'none'}, 0)
+    .fromTo('.carry-frame', {scale: .96}, {scale: 1.02, ease: 'none', transformOrigin: '50% 60%'}, 0);
+
+  // 6. Map: pinned; the grid draws itself north from 59th
+  streetEls.forEach(el => { const L = el.getTotalLength(); gs.set(el, {strokeDasharray: L, strokeDashoffset: L}); });
+  aveEls.forEach(el => { const L = el.getTotalLength(); gs.set(el, {strokeDasharray: L, strokeDashoffset: L}); });
+  gs.set(labelEls, {opacity: 0});
+  gs.set(markEls, {opacity: 0, scale: .6, transformOrigin: '50% 50%'});
+  const steps = document.querySelectorAll('#mapSteps li');
+  const mapTl = gs.timeline({
+    scrollTrigger: {
+      trigger: '.map', start: 'top top', end: '+=220%', pin: true, scrub: .6, anticipatePin: 1,
+      onUpdate: self => {
+        const p = self.progress;
+        steps.forEach((li, i) => li.classList.toggle('on', p > [.05, .36, .62][i] && (i === 2 ? true : p <= [.36, .62, 1][i])));
+      }
+    }
+  });
+  mapTl.to(streetEls, {strokeDashoffset: 0, ease: 'none', stagger: {each: .02}, duration: 1.2}, 0)
+       .to(aveEls, {strokeDashoffset: 0, ease: 'none', stagger: {each: .05}, duration: .8}, .25)
+       .to(labelEls, {opacity: 1, ease: 'none', stagger: {each: .015}, duration: .5}, .6)
+       .to(markEls, {opacity: 1, scale: 1, ease: 'back.out(1.6)', stagger: .08, duration: .3}, 1.05)
+       .to({}, {duration: .3});
+
+  // Re-measure after web fonts land so pins and the clip sit correctly
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
+})();
+</script>
